@@ -1,25 +1,25 @@
+
 package com.appointment.system.config;
 
+import java.util.List;
+
+import jakarta.servlet.DispatcherType;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
-import jakarta.servlet.DispatcherType;
-import java.util.List;
-
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
-import org.springframework.core.Ordered;
 import org.springframework.web.filter.CorsFilter;
 
 @Configuration
@@ -27,6 +27,9 @@ import org.springframework.web.filter.CorsFilter;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Value("${app.frontend.url:http://localhost:5173}")
+    private String frontendUrl;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
@@ -48,10 +51,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
-    	http
-        
-
-        .csrf(csrf -> csrf.disable())
+        http
+            .csrf(csrf -> csrf.disable())
 
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
@@ -70,10 +71,10 @@ public class SecurityConfig {
                 // Authentication
                 .requestMatchers("/api/auth/**").permitAll()
 
-             // Public registration
+                // Public registration
                 .requestMatchers(HttpMethod.POST,
-                        "/api/users",
-                        "/api/providers/register"
+                    "/api/users",
+                    "/api/providers/register"
                 ).permitAll()
 
                 // Public browsing
@@ -83,14 +84,19 @@ public class SecurityConfig {
                     "/api/services",
                     "/api/availability/provider/**"
                 ).permitAll()
-             // Create services - Provider or Admin
+
+                // Create services - Provider or Admin
                 .requestMatchers(HttpMethod.POST, "/api/services")
                     .hasAnyRole("PROVIDER", "ADMIN")
-             // View individual provider - Public
-                .requestMatchers(HttpMethod.GET, "/api/providers/*").permitAll()
+
+                // View individual provider - Public
+                .requestMatchers(HttpMethod.GET, "/api/providers/*")
+                    .permitAll()
 
                 // Create provider profile - Admin only
-                .requestMatchers(HttpMethod.POST, "/api/providers").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/providers")
+                    .hasRole("ADMIN")
+
                 // All availability - Admin only
                 .requestMatchers(HttpMethod.GET, "/api/availability")
                     .hasRole("ADMIN")
@@ -138,11 +144,15 @@ public class SecurityConfig {
                 // User management
                 .requestMatchers("/api/users/**")
                     .hasRole("ADMIN")
-                    .requestMatchers(HttpMethod.PUT, "/api/services/**")
+
+                // Update services
+                .requestMatchers(HttpMethod.PUT, "/api/services/**")
                     .hasAnyRole("PROVIDER", "ADMIN")
-                    
-                    .requestMatchers(HttpMethod.DELETE, "/api/services/**")
+
+                // Delete services
+                .requestMatchers(HttpMethod.DELETE, "/api/services/**")
                     .hasAnyRole("PROVIDER", "ADMIN")
+
                 // Everything else requires authentication
                 .anyRequest().authenticated()
             )
@@ -154,13 +164,14 @@ public class SecurityConfig {
 
         return http.build();
     }
+
     @Bean
     public FilterRegistrationBean<CorsFilter> corsFilterRegistration() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
+            List.of(frontendUrl)
         );
 
         configuration.setAllowedMethods(

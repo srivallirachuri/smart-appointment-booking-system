@@ -1,0 +1,36 @@
+
+# Java / Maven
+**/target/
+**/bin/
+*.class
+
+# Eclipse
+.classpath
+.project
+.settings/
+**/.settings/
+
+# Node / React
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local Spring configuration
+**/application-local.properties
+**/application-secret.properties
+
+# Database backups
+**/*.sql
+
+# Logs
+*.log
+logs/
+
+# Operating system
+.DS_Store
+Thumbs.db
