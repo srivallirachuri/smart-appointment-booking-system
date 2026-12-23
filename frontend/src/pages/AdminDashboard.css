@@ -1,0 +1,142 @@
+.admin-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 25px;
+  font-family: Arial, sans-serif;
+  color: #202938;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 45px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.admin-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.admin-header-actions .admin-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  min-height: 42px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-header-actions .admin-nav-button:hover {
+  background: #1d4ed8;
+}
+
+.admin-header-actions .logout-button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.admin-dashboard h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.admin-stat-card {
+  padding: 28px 22px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-stat-card h3 {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+.admin-stat-card p {
+  margin: 0;
+  color: #2563eb;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.admin-error {
+  padding: 14px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-header-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .admin-dashboard {
+    padding: 25px 18px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 12px;
+  }
+
+  .admin-header-actions .admin-nav-button {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .admin-header-actions .logout-button {
+    width: 100%;
+  }
+}
